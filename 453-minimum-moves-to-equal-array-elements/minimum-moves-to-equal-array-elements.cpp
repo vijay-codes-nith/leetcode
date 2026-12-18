@@ -1,11 +1,15 @@
 class Solution {
 public:
     int minMoves(vector<int>& nums) {
-        sort(nums.begin() , nums.end());
+        int mini = INT_MAX;
         int n = nums.size();
+        for(int i=0 ; i<n; i ++){
+            mini = min(mini , nums[i]);
+        }
+        
         int count = 0;
-        for(int i=1; i<n; i++){
-            count += nums[i]-nums[0];
+        for(int i=0; i<n; i++){
+            count += nums[i]-mini;
         }
         return count;
     }
